@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------- KiCad
+# Local UI state (open layers, zoom, last view): per user, changes on every open
+*.kicad_prl
+# Lock files while KiCad has the project open
+*.lck
+~*.lck
+# Backups and autosaves
+*-backups/
+_autosave-*
+\#auto_saved_files\#
+*.bak
+*-bak
+*.kicad_pcb-bak
+*.kicad_sch-bak
+# Footprint info cache, rebuilt by KiCad
+fp-info-cache
+# Local 3D viewer / plotter scratch
+*.kicad_3dview
+.history/
+
+# ---------------------------------------------------------------- Python (tools/)
+__pycache__/
+*.py[cod]
+
+# ---------------------------------------------------------------- Third-party documents
+# Vendor datasheets and specs are copyrighted and must not be redistributed
+# in a public repository. They stay local; the schematic/BOM name every part.
+Inputs/
+libs/datasheets/
+
+# ---------------------------------------------------------------- OS / editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

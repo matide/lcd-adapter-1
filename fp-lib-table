@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "lcd-adapter-1") (type "KiCad") (uri "${KIPRJMOD}/libs/lcd-adapter-1.pretty") (options "") (descr "Project-local footprints (parts not in kicad-libs)"))
+)

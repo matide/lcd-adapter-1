@@ -1,0 +1,49 @@
+(version 1)
+
+# DSI (MIPI D-PHY) rules. 100 ohm differential on F.Cu over In1.Cu GND,
+# JLC04161H-7628: 0.226 mm track / 0.203 mm gap (JLC impedance calculator).
+# Track width and gap come from the DSI net class in lcd-adapter-1.kicad_pro.
+
+(rule "DSI track width"
+	(condition "A.NetClass == 'DSI'")
+	(constraint track_width (min 0.15mm) (opt 0.226mm) (max 0.25mm)))
+
+# J1 P/N crossover (rule area DSI_XOVER): P and N run apart on F.Cu/B.Cu, so each
+# is sized as a 50 ohm single-ended line (0.34 mm, mask included) = 100 ohm diff.
+(rule "DSI crossover width"
+	(condition "A.NetClass == 'DSI' && (A.Layer == 'B.Cu' || A.enclosedByArea('DSI_XOVER'))")
+	(constraint track_width (min 0.30mm) (opt 0.34mm) (max 0.38mm)))
+
+(rule "DSI pair gap"
+	(condition "A.inDiffPair('/DSI_*')")
+	(constraint diff_pair_gap (min 0.18mm) (opt 0.203mm) (max 0.23mm))
+	(constraint diff_pair_uncoupled (max 3mm)))
+
+(rule "DSI breakout gap"
+	(condition "A.inDiffPair('/DSI_*') && (A.intersectsArea('DSI_XOVER') || A.intersectsArea('DSI_BRK_J2'))")
+	(constraint diff_pair_gap (min 0.18mm) (max 1mm))
+	(constraint diff_pair_uncoupled (max 3mm)))
+
+(rule "DSI intra-pair length match"
+	(condition "A.inDiffPair('/DSI_*')")
+	(constraint skew (max 0.1mm) (within_diff_pairs)))
+
+# Pair-to-pair: every DSI net within 0.76 mm (30 mil, Espressif ESP32-P4 layout
+# guideline) of the longest DSI net, so CLK, D0 and D1 arrive together.
+(rule "DSI pair-to-pair length match"
+	(condition "A.NetClass == 'DSI'")
+	(constraint skew (max 0.76mm)))
+
+(rule "DSI vias (crossover only)"
+	(condition "A.NetClass == 'DSI'")
+	(constraint via_count (max 2)))
+
+# Keep other tracks and vias ~3x track width away; pads (connector pins) excluded.
+(rule "DSI to other tracks and vias"
+	(condition "A.NetClass == 'DSI' && B.NetClass != 'DSI' && (B.Type == 'Track' || B.Type == 'Via')")
+	(constraint clearance (min 0.6mm)))
+
+# Copper fill held back ~2x the pair gap.
+(rule "DSI to copper fill"
+	(condition "A.NetClass == 'DSI' && B.Type == 'Zone'")
+	(constraint clearance (min 0.4mm)))
