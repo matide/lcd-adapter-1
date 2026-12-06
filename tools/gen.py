@@ -529,12 +529,8 @@ for k, d in sorted(deg.items()):
         items.append('(junction (at %s %s) (diameter 0) (color 0 0 0 0) (uuid %s))' % (f(k[0]), f(k[1]), q(U())))
 
 # ---------------------------------------------------------------- write file
-title = ("(title_block (title %s) (date \"2026-12-05\") (rev \"A\") (company \"Rupidex\")"
-         " (comment 1 %s) (comment 2 %s) (comment 3 %s))") % (
-    q("LCD Adapter KD035WVFID121A / ESP32-P4-NANO"),
-    q("LCD KD035WVFID121A-C043A -> Waveshare ESP32-P4-NANO DSI connector J1"),
-    q("MIPI-DSI 2-lane + capacitive touch (I2C) via single 15p FPC"),
-    q("Backlight TPS61165 + I2C dimming (MCP4725); resets/BL enable via PCA9557 on I2C"))
+title = ("(title_block (title %s) (date \"2026-12-05\") (rev \"A\") (company \"Rupidex\"))"
+         % q("LCD Adapter KD035WVFID121A / ESP32-P4-NANO"))
 
 doc = ['(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0")',
        '(uuid %s)' % q(ROOT), '(paper "A3")', title, '(lib_symbols']

@@ -9,9 +9,6 @@
 		(date "2026-12-05")
 		(rev "A")
 		(company "Rupidex")
-		(comment 1 "LCD KD035WVFID121A-C043A -> Waveshare ESP32-P4-NANO DSI connector J1")
-		(comment 2 "MIPI-DSI 2-lane + capacitive touch (I2C) via single 15p FPC")
-		(comment 3 "Backlight TPS61165 + I2C dimming (MCP4725); resets/BL enable via PCA9557 on I2C")
 	)
 	(lib_symbols
 		(symbol "RPX_Capacitor:C_0402"
