@@ -712,7 +712,7 @@
 				)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "11R"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -854,7 +854,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Number 1" "C22859"
+		(property "Supplier Part Number 1" "C25184"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

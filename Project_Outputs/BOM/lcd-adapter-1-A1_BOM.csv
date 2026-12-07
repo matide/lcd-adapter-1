@@ -11,7 +11,7 @@
 "L1","10uH","RPX_Inductor:NRS5020T100MMGJ","1","","TAIYO YUDEN","NRS5020T100MMGJ ","LCSC","C222919","10uH 144mOhms 1300mA","","Power inductor 10uH 20% 1.3A 5x5x2mm"
 "Q1","2N7002","Package_TO_SOT_SMD:SOT-23","1","","Onsemi","2N7002","LCSC","C124475","60V 115mA 200mW","","N-Channel MOSFET"
 "R1,R2,R5,R6,R7","10k","Resistor_SMD:R_0402_1005Metric","5","","","","LCSC","C25744","1/16W","1%","Resistor EIA 0402"
-"R3","10R","Resistor_SMD:R_0603_1608Metric","1","","","","LCSC","C22859","1/10W","1%","Resistor EIA 0603"
+"R3","11R","Resistor_SMD:R_0603_1608Metric","1","","","","LCSC","C25184","1/10W","1%","Resistor EIA 0603"
 "R4,R8","100k","Resistor_SMD:R_0402_1005Metric","2","","","","LCSC","C25741","1/16W","1%","Resistor EIA 0402"
 "U1","AP2112K-1.8","RPX_Package_TO_SOT_SMD:SOT-23-5","1","","Diodes Incorporated","AP2112K-1.8TRG1","LCSC","C176944","600mA 6.5V","","600mA low dropout linear regulator, with enable pin, 2.5V-6V input voltage range, 1.8V fixed"
 "U2","TPS61165DBVR","RPX_Package_TO_SOT_SMD:SOT-23-6","1","","Texas Instruments","TPS61165DBVR","LCSC","C58756","18V in 38V out 1.2A","","White LED boost driver, 3-18V in, 38V OVP, 1.2A switch, CTRL enable/PWM/EasyScale, SOT-23-6"

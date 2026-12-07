@@ -6288,7 +6288,7 @@
 		)
 		(uuid "657292a6-e8e4-5b98-b9a3-1bf7cf6eb3bd")
 	)
-	(text "Q1 inverts BL_EN_N (U3 IO2): high/Hi-Z -> Q1 on -> CTRL low -> backlight OFF.\n                            low       -> Q1 off -> CTRL high (R4) -> ON.\nDimming: V_FB = 200 mV = mix of V_R3 (R7 10k) and BL_DIM (R8 100k):\n  I_LED = (0.22 V - 0.1 x V_BL_DIM) / R3 (10 R)\n  BL_DIM 0.2 V -> 20 mA (full), 1.2 V -> 10 mA, >= 2.2 V -> 0 mA\n  (BL_DIM 0 V -> 22 mA: keep DAC code >= 250 in firmware)\nTPS61165 OVP ~38 V protects against an open LCD FPC.\nTP1: optional 5-100 kHz PWM injection into CTRL.\nInput ~170 mA from +3V3 at full brightness."
+	(text "Q1 inverts BL_EN_N (U3 IO2): high/Hi-Z -> Q1 on -> CTRL low -> backlight OFF.\n                            low       -> Q1 off -> CTRL high (R4) -> ON.\nDimming: V_FB = 200 mV = mix of V_R3 (R7 10k) and BL_DIM (R8 100k):\n  I_LED = (0.22 V - 0.1 x V_BL_DIM) / R3 (11 R)\n  BL_DIM 0 V -> 20 mA (full, LCD IF typ), 1.1 V -> 10 mA, >= 2.2 V -> 0 mA\n  (DAC power-up code 0 = 20 mA max; LCD spec IF 15-20 mA, 7 LEDs, VF 21 V)\nTPS61165 OVP ~38 V protects against an open LCD FPC.\nTP1: optional 5-100 kHz PWM injection into CTRL.\nInput ~170 mA from +3V3 at full brightness."
 		(exclude_from_sim no)
 		(at 276.86 208.28 0)
 		(effects
@@ -13928,7 +13928,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "11R"
 			(at 375.666 190.754 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14060,7 +14060,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Number 1" "C22859"
+		(property "Supplier Part Number 1" "C25184"
 			(at 373.38 189.23 0)
 			(hide yes)
 			(show_name no)

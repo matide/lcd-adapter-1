@@ -40,7 +40,7 @@ Adapter J1 pin *n* connects to NANO J1 pin *16 - n*, so pins 1-2 are +3V3 and pi
 | LCD and touch interface | J2, J3, decoupling | Panel VCI from +3V3; IOVCC 1.8 V; touch on +3V3 |
 | LCD IOVCC supply | U1 AP2112K-1.8 | 1.8 V for the panel's IOVCC |
 | I2C control | U3 PCA9557PW | IO0 drives LCD_RESET (open-drain, pulled up to 1.8 V; R2/C1 also give a power-on reset). IO1 drives TP_RST, IO2 drives BL_EN_N, IO3 reads TP_INT |
-| Backlight driver | U2 TPS61165, L1, D1, Q1 | Boost LED driver, about 20 mA through the panel's LED string; enable via Q1 |
+| Backlight driver | U2 TPS61165, L1, D1, Q1, R3 | Constant-current boost LED driver for the panel's 7-LED string (about 21 V); R3 (11 ohm) sets 20 mA maximum; enable via Q1 |
 | Backlight dimming | U4 MCP4725 | 12-bit DAC output (BL_DIM) shifts the TPS61165 feedback voltage to set the LED current |
 
 ### I2C addresses
@@ -66,8 +66,9 @@ Adapter J1 pin *n* connects to NANO J1 pin *16 - n*, so pins 1-2 are +3V3 and pi
 - **Touch interrupt:** TP_INT is read through PCA9557 IO3 (polled); it isn't wired to a NANO GPIO
 - **Backlight:**
   - BL_EN_N low turns the backlight on
-  - BL_DIM 0.2 V gives full brightness (20 mA); 2.2 V or more turns it off
-  - Keep the DAC code at 250 or above, so BL_DIM stays above 0.2 V and the LED current doesn't exceed 20 mA
+  - The LED current is set by the DAC: I_LED = (0.22 V - 0.1 x BL_DIM) / 11 ohm
+  - BL_DIM 0 V (DAC code 0, also the power-up default) gives full brightness, 20 mA, which is the panel's typical rating; 1.1 V gives 10 mA; 2.2 V or more turns it off
+  - No DAC code can push the current above 20 mA
 
 ## Repository layout
 

@@ -220,7 +220,7 @@ RATING = {  # (size, value): (Rating, Tolerance)
 LCSC = {  # (size, value): LCSC / JLCPCB part number (JLCPCB parts library, checked 2026-12-05)
     ("C0402", "100nF"): "C1525", ("C0402", "1uF"): "C52923", ("C0603", "4.7uF"): "C19666",
     ("C0402", "220nF"): "C16772", ("C0805", "1uF"): "C28323",
-    ("R0402", "10k"): "C25744", ("R0402", "4.7k"): "C25900", ("R0603", "10R"): "C22859",
+    ("R0402", "10k"): "C25744", ("R0402", "4.7k"): "C25900", ("R0603", "11R"): "C25184",
     ("R0402", "100k"): "C25741",
 }
 
@@ -471,7 +471,7 @@ symbol("RPX_Resistor:R_0402", "R7", "10k", 142.5 + o, 73, rot=90, extra=passive_
        refpos=(142.5 + o, 70.5, "center"), valpos=(142.5 + o, 71.5, "center"))
 W((144 + o, 73), (153 + o, 73))
 label("LEDK", 153 + o, 73, (1, 0))
-RV("R3", "10R", 146 + o, 73, fp=R0603)
+RV("R3", "11R", 146 + o, 73, fp=R0603)
 pwr("GND", 146 + o, 76)
 RV("R8", "100k", 140 + o, 73)
 W((140 + o, 76), (140 + o, 78))
@@ -479,9 +479,9 @@ label("BL_DIM", 140 + o, 78, (0, 1))
 text("Q1 inverts BL_EN_N (U3 IO2): high/Hi-Z -> Q1 on -> CTRL low -> backlight OFF.\n"
      "                            low       -> Q1 off -> CTRL high (R4) -> ON.\n"
      "Dimming: V_FB = 200 mV = mix of V_R3 (R7 10k) and BL_DIM (R8 100k):\n"
-     "  I_LED = (0.22 V - 0.1 x V_BL_DIM) / R3 (10 R)\n"
-     "  BL_DIM 0.2 V -> 20 mA (full), 1.2 V -> 10 mA, >= 2.2 V -> 0 mA\n"
-     "  (BL_DIM 0 V -> 22 mA: keep DAC code >= 250 in firmware)\n"
+     "  I_LED = (0.22 V - 0.1 x V_BL_DIM) / R3 (11 R)\n"
+     "  BL_DIM 0 V -> 20 mA (full, LCD IF typ), 1.1 V -> 10 mA, >= 2.2 V -> 0 mA\n"
+     "  (DAC power-up code 0 = 20 mA max; LCD spec IF 15-20 mA, 7 LEDs, VF 21 V)\n"
      "TPS61165 OVP ~38 V protects against an open LCD FPC.\n"
      "TP1: optional 5-100 kHz PWM injection into CTRL.\n"
      "Input ~170 mA from +3V3 at full brightness.", 109, 82)
