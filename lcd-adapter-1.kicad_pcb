@@ -981,7 +981,7 @@
 				)
 			)
 		)
-		(property "Value" "TOUCH_RST"
+		(property "Value" "TOUCH_RST_N"
 			(at 0 2.05 0)
 			(layer "F.Fab")
 			(uuid "98023d93-0ba4-4ec4-894b-478c1124b65e")
@@ -1057,7 +1057,7 @@
 			(at 0 0)
 			(size 2 2)
 			(layers "F.Cu" "F.Mask")
-			(net "/TOUCH_RST")
+			(net "/TOUCH_RST_N")
 			(uuid "399d3116-f0c1-49b1-9008-cba4205df52a")
 		)
 		(embedded_fonts no)
@@ -1315,7 +1315,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/TOUCH_RST")
+			(net "/TOUCH_RST_N")
 			(uuid "e8e5685a-1db0-4cdd-9302-2b4c3f6b980d")
 		)
 		(embedded_fonts no)
@@ -2340,7 +2340,7 @@
 			(at -0.75 -1.03 270)
 			(size 0.3 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/LCD_RESET")
+			(net "/LCD_RESET_N")
 			(uuid "7cbb8592-56bb-46bd-b319-c2d8db997a9f")
 		)
 		(pad "10" smd rect
@@ -2961,7 +2961,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LCD_RESET")
+			(net "/LCD_RESET_N")
 			(uuid "4017f213-592d-47f9-b87a-7eabfaf3aec4")
 		)
 		(pad "2" smd roundrect
@@ -3238,7 +3238,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/TOUCH_INT")
+			(net "/TOUCH_INT_N")
 			(uuid "91943ef0-0ca4-453b-9341-5413a37cadf1")
 		)
 		(embedded_fonts no)
@@ -3927,7 +3927,7 @@
 				)
 			)
 		)
-		(property "Value" "LCD_RESET"
+		(property "Value" "LCD_RESET_N"
 			(at 0 2.05 0)
 			(layer "F.Fab")
 			(uuid "06c0cd26-cac5-4e0d-8c21-3c32547d3650")
@@ -4003,7 +4003,7 @@
 			(at 0 0)
 			(size 2 2)
 			(layers "F.Cu" "F.Mask")
-			(net "/LCD_RESET")
+			(net "/LCD_RESET_N")
 			(uuid "410c99cf-a091-45b9-924e-bee539f9212b")
 		)
 		(embedded_fonts no)
@@ -5102,14 +5102,14 @@
 			(at 0.75 -1.09 270)
 			(size 0.3 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/TOUCH_INT")
+			(net "/TOUCH_INT_N")
 			(uuid "a4e89edb-f69f-453c-956f-687c58e406ba")
 		)
 		(pad "7" smd rect
 			(at 1.25 -1.09 270)
 			(size 0.3 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/TOUCH_RST")
+			(net "/TOUCH_RST_N")
 			(uuid "b48c10ad-d9f6-4772-9cfb-b04f4973f937")
 		)
 		(pad "8" smd rect
@@ -5929,7 +5929,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LCD_RESET")
+			(net "/LCD_RESET_N")
 			(uuid "f5b87832-af4a-4034-af4b-b676c6b2e815")
 		)
 		(pad "2" smd roundrect
@@ -6239,7 +6239,7 @@
 				)
 			)
 		)
-		(property "Value" "TOUCH_INT"
+		(property "Value" "TOUCH_INT_N"
 			(at 0 2.05 0)
 			(layer "F.Fab")
 			(uuid "bc19eae1-e909-4390-ac57-97db0e8350a2")
@@ -6315,7 +6315,7 @@
 			(at 0 0)
 			(size 2 2)
 			(layers "F.Cu" "F.Mask")
-			(net "/TOUCH_INT")
+			(net "/TOUCH_INT_N")
 			(uuid "42a6f6cd-b0ab-45ac-ad20-648e4e3749d8")
 		)
 		(embedded_fonts no)
@@ -8342,7 +8342,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/TOUCH_RST")
+			(net "/TOUCH_RST_N")
 			(uuid "09ea8fbb-6329-44ba-bb16-dbd438bba1f2")
 		)
 		(pad "2" smd roundrect
