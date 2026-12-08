@@ -47,3 +47,9 @@
 (rule "DSI to copper fill"
 	(condition "A.NetClass == 'DSI' && B.Type == 'Zone'")
 	(constraint clearance (min 0.4mm)))
+
+# Boost switch node (U2 SW, L1 pin 2, D1 anode): ~22 V swing at 1.2 MHz with
+# ns edges. Keep all its copper (pads and tracks) 3 mm from DSI.
+(rule "DSI to boost switch node"
+	(condition "A.NetClass == 'DSI' && B.NetName == 'Net-(D1-A)'")
+	(constraint clearance (min 3mm)))
