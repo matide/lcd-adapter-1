@@ -5155,7 +5155,7 @@
 		)
 		(uuid "493f04a0-73b5-5aba-a838-a8bf1e4c68d8")
 	)
-	(text "TP3 BL_CTRL GPIO22 (P1-16) output, PWM (LEDC) 20-30 kHz, active high,\nR2 pull-down keeps the backlight off at boot"
+	(text "TP2 BL_CTRL GPIO22 (P1-16) output, PWM (LEDC) 20-30 kHz, active high,\nR2 pull-down keeps the backlight off at boot"
 		(exclude_from_sim no)
 		(at 231.902 230.378 0)
 		(effects
@@ -5236,7 +5236,7 @@
 		)
 		(uuid "a3e1843c-b2bc-52ab-be07-d3dfe2f4ef7b")
 	)
-	(text "LEDK/LEDA (pin 2/4): 7 LEDs\n  	in series, ~21 V @ 20 mA\nVCI (pin 6) = 3.3 V\nIOVCC (pin 7) = 1.8 V\nLCD_RESET_N (pin 9) active low,\n	IOVCC level\n	GPIO20 (P1-13)\n	OPEN-DRAIN output\n\nPlace C1-C3, C5, C6 close to\nJ2 pins 6/7/9."
+	(text "LEDK/LEDA (pin 2/4): 7 LEDs\n  	in series, ~21 V @ 20 mA\nVCI (pin 6) = 3.3 V\nIOVCC (pin 7) = 1.8 V\nLCD_RESET_N (pin 9) active low,\n	IOVCC level\n	GPIO20 (P1-13)\n	OPEN-DRAIN output\n\nPlace C3-C7 close to\nJ2 pins 6/7/9."
 		(exclude_from_sim no)
 		(at 246.888 64.008 0)
 		(effects
@@ -5290,16 +5290,16 @@
 		(uuid "518c2224-4310-4b16-93bd-0aca6b9786e0")
 	)
 	(junction
+		(at 190.5 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "52917c68-8e4c-4fd4-b1f4-720883f4969c")
+	)
+	(junction
 		(at 231.14 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5484326c-f0e4-4ff2-a4c3-cc4bb2829b1d")
-	)
-	(junction
-		(at 190.5 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "64501502-b935-47ca-86ee-02d4b50fd64a")
 	)
 	(junction
 		(at 252.73 168.91)
@@ -5657,16 +5657,6 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 96.52) (xy 190.5 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2bbbcd9e-c4f1-4f6f-8a61-ad818e3d72c9")
-	)
-	(wire
-		(pts
 			(xy 170.18 49.53) (xy 170.18 52.07)
 		)
 		(stroke
@@ -5767,7 +5757,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 86.36) (xy 190.5 100.33)
+			(xy 190.5 86.36) (xy 190.5 96.52)
 		)
 		(stroke
 			(width 0)
@@ -5877,7 +5867,7 @@
 	)
 	(wire
 		(pts
-			(xy 299.72 109.22) (xy 342.9 109.22)
+			(xy 292.1 109.22) (xy 342.9 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5967,7 +5957,7 @@
 	)
 	(wire
 		(pts
-			(xy 299.72 91.44) (xy 337.82 91.44)
+			(xy 292.1 91.44) (xy 337.82 91.44)
 		)
 		(stroke
 			(width 0)
@@ -6074,6 +6064,16 @@
 			(type default)
 		)
 		(uuid "ab4b9140-6172-4035-91bb-96630af170a3")
+	)
+	(wire
+		(pts
+			(xy 190.5 96.52) (xy 190.5 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b198499f-6c58-4dae-a296-61fbf7a0f2c4")
 	)
 	(wire
 		(pts
@@ -6337,6 +6337,16 @@
 	)
 	(wire
 		(pts
+			(xy 171.45 96.52) (xy 190.5 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd88c9ca-ba1d-46df-ac51-02fc4fe3873f")
+	)
+	(wire
+		(pts
 			(xy 54.61 74.93) (xy 39.37 74.93)
 		)
 		(stroke
@@ -6376,7 +6386,7 @@
 		(uuid "06e02efb-5085-556d-b644-1b242e7f4423")
 	)
 	(label "TOUCH_INT_N"
-		(at 302.26 91.44 0)
+		(at 295.91 91.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6456,7 +6466,7 @@
 		(uuid "5276abb2-a692-5be1-8797-8be34470e0c3")
 	)
 	(label "LCD_RESET_N"
-		(at 177.8 96.52 0)
+		(at 172.72 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6536,7 +6546,7 @@
 		(uuid "b9f48f4c-b8d9-5fbe-86c5-ee996989f023")
 	)
 	(label "BL_CTRL"
-		(at 223.52 189.23 0)
+		(at 222.25 189.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6566,7 +6576,7 @@
 		(uuid "db69a241-04e5-545a-b8d2-3c1b900ccb27")
 	)
 	(label "TOUCH_RST_N"
-		(at 302.26 109.22 0)
+		(at 295.91 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6606,7 +6616,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "02c74870-83a0-5a6b-ba1f-d10682ebaef4")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR25"
 			(at 237.49 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -6666,7 +6676,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR024")
+					(reference "#PWR25")
 					(unit 1)
 				)
 			)
@@ -6683,7 +6693,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0529c5e3-5775-5579-ba91-b93c1f15f59f")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR03"
 			(at 46.99 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -6743,7 +6753,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR014")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -7133,7 +7143,7 @@
 	)
 	(symbol
 		(lib_id "RPX_Connector:TestPoint")
-		(at 175.26 96.52 90)
+		(at 171.45 96.52 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7143,7 +7153,7 @@
 		(dnp no)
 		(uuid "0826ed66-df01-5f3e-a0fd-a5be2bfe8e92")
 		(property "Reference" "TP1"
-			(at 173.736 93.726 90)
+			(at 169.926 93.726 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7154,7 +7164,8 @@
 			)
 		)
 		(property "Value" "LCD_RESET_N"
-			(at 177.8 99.568 90)
+			(at 173.99 99.568 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7165,7 +7176,7 @@
 			)
 		)
 		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D2.0mm"
-			(at 175.26 96.52 0)
+			(at 171.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7176,7 +7187,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 96.52 0)
+			(at 171.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7187,7 +7198,7 @@
 			)
 		)
 		(property "Description" "Testpoint"
-			(at 175.26 96.52 0)
+			(at 171.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7220,7 +7231,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0bcf98b6-3552-53d3-b9fd-006a0600bac6")
-		(property "Reference" "C1"
+		(property "Reference" "C3"
 			(at 152.4 77.724 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7394,7 +7405,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C1")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -7657,7 +7668,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0ebb1e46-44fd-5e23-b3eb-a93021d409e0")
-		(property "Reference" "C6"
+		(property "Reference" "C7"
 			(at 193.04 103.124 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7831,7 +7842,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C6")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -7848,7 +7859,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0ef6bf7c-ffbd-5162-85d4-4867b4a787f2")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR34"
 			(at 312.42 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -7908,7 +7919,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR028")
+					(reference "#PWR34")
 					(unit 1)
 				)
 			)
@@ -7925,7 +7936,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "11bcd7de-1763-5955-a869-eb6d7d884c6e")
-		(property "Reference" "R3"
+		(property "Reference" "R4"
 			(at 314.706 85.344 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8099,7 +8110,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "R3")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -8116,7 +8127,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "11f72a2a-23a6-5117-a907-ed9220a2717a")
-		(property "Reference" "C13"
+		(property "Reference" "C10"
 			(at 304.8 190.754 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8290,7 +8301,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C13")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -8517,7 +8528,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "18f3acfa-3326-5247-9654-3d2f14337849")
-		(property "Reference" "C7"
+		(property "Reference" "C2"
 			(at 93.98 212.344 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8691,7 +8702,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C7")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -8708,7 +8719,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1978a5f7-bceb-5950-97a2-33d5a7f8fed3")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR18"
 			(at 182.88 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -8768,7 +8779,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR015")
+					(reference "#PWR18")
 					(unit 1)
 				)
 			)
@@ -8785,7 +8796,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1ad8a67a-9024-59ed-bc9b-81d48e5f2963")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR35"
 			(at 312.42 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -8845,7 +8856,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR029")
+					(reference "#PWR35")
 					(unit 1)
 				)
 			)
@@ -8862,7 +8873,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1c89b180-0de0-56f4-a421-c5ad3e7f83d0")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR02"
 			(at 46.99 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -8922,7 +8933,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR013")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -8939,7 +8950,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d848b10-f340-5c39-b23b-b743083403be")
-		(property "Reference" "R5"
+		(property "Reference" "R3"
 			(at 294.386 208.534 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9113,7 +9124,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "R5")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -9130,7 +9141,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "217ac3b6-b8e6-5de0-96e6-932c4cddbef5")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR09"
 			(at 59.69 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -9190,7 +9201,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR07")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -9207,7 +9218,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "25ec6647-2140-5071-b17d-dc1f85534143")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR33"
 			(at 312.42 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -9267,7 +9278,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR027")
+					(reference "#PWR33")
 					(unit 1)
 				)
 			)
@@ -9284,7 +9295,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29043da9-5d23-51c5-8fa3-b4945c85f825")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR39"
 			(at 358.14 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9345,7 +9356,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR037")
+					(reference "#PWR39")
 					(unit 1)
 				)
 			)
@@ -9362,7 +9373,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2a1a3983-5b6c-5bbf-b48c-1d968eb1a2fe")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR08"
 			(at 52.07 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -9423,7 +9434,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR06")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -9440,7 +9451,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "33ed9efd-924b-5fe7-8a7c-68cc5d23e557")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR17"
 			(at 170.18 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -9500,7 +9511,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR012")
+					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -9517,7 +9528,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "34bb4fca-dbd9-5e81-82f1-dd9bb9513b6b")
-		(property "Reference" "C11"
+		(property "Reference" "C13"
 			(at 330.2 112.014 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9691,7 +9702,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C11")
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -9708,7 +9719,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3503301e-d5ef-54f7-b21f-4ef2b33915a6")
-		(property "Reference" "C4"
+		(property "Reference" "C1"
 			(at 49.53 212.344 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9882,7 +9893,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C4")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -9899,7 +9910,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "364dfa20-0d58-56c8-a20d-87e6e0ddf7c4")
-		(property "Reference" "C10"
+		(property "Reference" "C12"
 			(at 330.2 62.484 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10073,7 +10084,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C10")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -10090,7 +10101,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "37721ad7-f2e8-5394-9567-ef0e4cac15e8")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR20"
 			(at 229.87 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -10151,7 +10162,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR020")
+					(reference "#PWR20")
 					(unit 1)
 				)
 			)
@@ -10558,7 +10569,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42301200-a4b8-5ec3-a0b8-700b374419ed")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR32"
 			(at 312.42 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -10618,7 +10629,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR026")
+					(reference "#PWR32")
 					(unit 1)
 				)
 			)
@@ -10626,7 +10637,7 @@
 	)
 	(symbol
 		(lib_id "RPX_Connector:TestPoint")
-		(at 299.72 109.22 90)
+		(at 292.1 109.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10635,8 +10646,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "48caffe9-b9b3-5b1a-8e61-475547ca2408")
-		(property "Reference" "TP2"
-			(at 298.196 106.426 90)
+		(property "Reference" "TP4"
+			(at 290.576 106.426 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10647,7 +10658,8 @@
 			)
 		)
 		(property "Value" "TOUCH_RST_N"
-			(at 301.244 112.268 90)
+			(at 293.624 112.268 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10658,7 +10670,7 @@
 			)
 		)
 		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D2.0mm"
-			(at 299.72 109.22 0)
+			(at 292.1 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10669,7 +10681,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 299.72 109.22 0)
+			(at 292.1 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10680,7 +10692,7 @@
 			)
 		)
 		(property "Description" "Testpoint"
-			(at 299.72 109.22 0)
+			(at 292.1 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10696,7 +10708,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "TP2")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -10713,7 +10725,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a2f94f3-e304-5309-abb6-6cced9226453")
-		(property "Reference" "C8"
+		(property "Reference" "C11"
 			(at 314.96 62.484 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10887,7 +10899,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C8")
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -10904,7 +10916,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "57257470-8ee7-576b-84b2-b6ff616e1f28")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR30"
 			(at 292.1 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -10964,7 +10976,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR038")
+					(reference "#PWR30")
 					(unit 1)
 				)
 			)
@@ -10981,7 +10993,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a62345e-a4f5-5be8-a345-a3342d0bbff7")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR40"
 			(at 365.76 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -11041,7 +11053,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR039")
+					(reference "#PWR40")
 					(unit 1)
 				)
 			)
@@ -11058,7 +11070,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5be2f191-3212-5e86-b02d-0d7d2bbd4434")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR12"
 			(at 91.44 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -11118,7 +11130,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR019")
+					(reference "#PWR12")
 					(unit 1)
 				)
 			)
@@ -11135,7 +11147,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5f9493a2-a724-54b6-aa02-0f5fec7ef414")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR38"
 			(at 358.14 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -11196,7 +11208,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR036")
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -11213,7 +11225,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "61fe754d-4bc6-5251-a8f3-5ad34fd58585")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR07"
 			(at 52.07 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -11274,7 +11286,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR05")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -11291,7 +11303,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "676d2cd6-3163-5438-be8d-a2d62097d83c")
-		(property "Reference" "C5"
+		(property "Reference" "C6"
 			(at 185.42 54.864 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11465,7 +11477,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C5")
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -11482,7 +11494,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6bb933bd-9255-5499-ae21-20e3037b347c")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR14"
 			(at 149.86 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -11542,7 +11554,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR09")
+					(reference "#PWR14")
 					(unit 1)
 				)
 			)
@@ -11559,7 +11571,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6f6ee1c7-cb7d-5750-ac98-ffe1cc910115")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR15"
 			(at 162.56 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -11619,7 +11631,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR010")
+					(reference "#PWR15")
 					(unit 1)
 				)
 			)
@@ -11713,7 +11725,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a27f245-a6a4-5e55-a529-a71f1587527f")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR16"
 			(at 170.18 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -11773,7 +11785,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR011")
+					(reference "#PWR16")
 					(unit 1)
 				)
 			)
@@ -11790,7 +11802,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9b3646b2-cb6f-5319-b073-1f4d70cc2301")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR26"
 			(at 242.57 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -11850,7 +11862,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR030")
+					(reference "#PWR26")
 					(unit 1)
 				)
 			)
@@ -12056,7 +12068,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a28a584b-cddf-584e-884d-59d585a8bcaa")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR27"
 			(at 242.57 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -12116,7 +12128,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR034")
+					(reference "#PWR27")
 					(unit 1)
 				)
 			)
@@ -12133,7 +12145,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ab9dec78-3287-5e7b-ab2b-01ab029f25a1")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR22"
 			(at 229.87 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -12194,7 +12206,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR022")
+					(reference "#PWR22")
 					(unit 1)
 				)
 			)
@@ -12211,7 +12223,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "abbc5c8c-e8ff-54b8-b754-d57e9575fbb2")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR28"
 			(at 248.92 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -12271,7 +12283,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR031")
+					(reference "#PWR28")
 					(unit 1)
 				)
 			)
@@ -12288,7 +12300,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b05dc181-7435-59a5-b04a-ef398ac31573")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR04"
 			(at 52.07 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -12349,7 +12361,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR02")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -12443,7 +12455,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b657018d-a560-55a6-854c-679bcd050a63")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR23"
 			(at 229.87 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -12504,7 +12516,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR023")
+					(reference "#PWR23")
 					(unit 1)
 				)
 			)
@@ -12521,7 +12533,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b709cac6-0787-5ac8-b744-16a2c691194d")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR29"
 			(at 266.7 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -12581,7 +12593,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR035")
+					(reference "#PWR29")
 					(unit 1)
 				)
 			)
@@ -12873,7 +12885,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc897406-b5ea-58e3-926d-f6c3ff73786f")
-		(property "Reference" "C3"
+		(property "Reference" "C5"
 			(at 172.72 54.864 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13047,7 +13059,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C3")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -13064,7 +13076,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "be80af10-ba0e-5558-9f22-a2a190bde28f")
-		(property "Reference" "TP3"
+		(property "Reference" "TP2"
 			(at 219.202 186.436 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13077,6 +13089,7 @@
 		)
 		(property "Value" "BL_CTRL"
 			(at 221.488 192.278 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13125,7 +13138,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "TP3")
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -13142,7 +13155,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c58e5e38-d576-5a4b-984d-912ebc3b82a2")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR31"
 			(at 302.26 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -13202,7 +13215,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR040")
+					(reference "#PWR31")
 					(unit 1)
 				)
 			)
@@ -13219,7 +13232,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c708e57d-e8e3-5cbe-80ca-43b263f5e0f2")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR24"
 			(at 233.68 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -13279,7 +13292,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR025")
+					(reference "#PWR24")
 					(unit 1)
 				)
 			)
@@ -13527,7 +13540,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cd8b5473-a19e-5656-9f85-a5380a5c83e8")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR10"
 			(at 69.85 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -13587,7 +13600,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR017")
+					(reference "#PWR10")
 					(unit 1)
 				)
 			)
@@ -13604,7 +13617,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cdac8504-6cfa-573d-9fe0-1e003f43cd20")
-		(property "Reference" "C12"
+		(property "Reference" "C8"
 			(at 245.11 172.974 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13778,7 +13791,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C12")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -13795,7 +13808,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d1fb368e-36f2-51e0-9ace-3a31fc4336f7")
-		(property "Reference" "C2"
+		(property "Reference" "C4"
 			(at 165.1 77.724 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13969,7 +13982,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "C2")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -13986,7 +13999,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d4f245ab-f168-5221-bf40-d4b3bc7b8dc7")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR05"
 			(at 52.07 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -14047,7 +14060,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR03")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -14064,7 +14077,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d749d2b0-1cf2-5002-a07c-b64d98a13c4b")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR36"
 			(at 327.66 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -14124,7 +14137,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR032")
+					(reference "#PWR36")
 					(unit 1)
 				)
 			)
@@ -14332,7 +14345,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e6ebe952-073a-5ec6-88ef-b90e6a6ef1ee")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR19"
 			(at 190.5 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -14392,7 +14405,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR016")
+					(reference "#PWR19")
 					(unit 1)
 				)
 			)
@@ -14409,7 +14422,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e76db8ae-96ed-59ab-93f7-0a88800a5ac5")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR21"
 			(at 229.87 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -14470,7 +14483,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR021")
+					(reference "#PWR21")
 					(unit 1)
 				)
 			)
@@ -14487,7 +14500,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e78fd1de-7bd6-5c20-9bc5-140ee8fc18f5")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR06"
 			(at 52.07 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -14548,7 +14561,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR04")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -14565,7 +14578,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f056f20d-5a49-4afb-b1dc-628d347e4823")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR13"
 			(at 149.86 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -14625,7 +14638,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR08")
+					(reference "#PWR13")
 					(unit 1)
 				)
 			)
@@ -14642,7 +14655,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f1f74821-e61a-4f57-8faa-898ad618a3dc")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR11"
 			(at 91.44 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -14702,7 +14715,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR018")
+					(reference "#PWR11")
 					(unit 1)
 				)
 			)
@@ -14719,7 +14732,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f239b311-aa5c-5352-9d2d-69538703c781")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR37"
 			(at 327.66 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -14779,7 +14792,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "#PWR033")
+					(reference "#PWR37")
 					(unit 1)
 				)
 			)
@@ -14787,7 +14800,7 @@
 	)
 	(symbol
 		(lib_id "RPX_Connector:TestPoint")
-		(at 299.72 91.44 90)
+		(at 292.1 91.44 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14796,8 +14809,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f4f790ad-5060-5a22-a63e-2e900054dc3f")
-		(property "Reference" "TP4"
-			(at 298.196 88.9 90)
+		(property "Reference" "TP3"
+			(at 290.576 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14808,7 +14821,8 @@
 			)
 		)
 		(property "Value" "TOUCH_INT_N"
-			(at 299.466 94.488 90)
+			(at 291.846 94.488 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14819,7 +14833,7 @@
 			)
 		)
 		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D2.0mm"
-			(at 299.72 91.44 0)
+			(at 292.1 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14830,7 +14844,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 299.72 91.44 0)
+			(at 292.1 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14841,7 +14855,7 @@
 			)
 		)
 		(property "Description" "Testpoint"
-			(at 299.72 91.44 0)
+			(at 292.1 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14857,7 +14871,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "TP4")
+					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -14874,7 +14888,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f9aaba0f-c7f8-5d69-b405-b712fd85ccd4")
-		(property "Reference" "R4"
+		(property "Reference" "R5"
 			(at 314.706 103.124 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15048,7 +15062,7 @@
 		(instances
 			(project "lcd-adapter-1"
 				(path "/6995ef17-0d03-56b3-8784-14c6f6aa757e"
-					(reference "R4")
+					(reference "R5")
 					(unit 1)
 				)
 			)

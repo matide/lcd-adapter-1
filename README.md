@@ -39,8 +39,8 @@ Adapter J1 pin *n* connects to NANO J1 pin *16 - n*, so pins 1-2 are +3V3 and pi
 |---|---|---|
 | LCD and touch interface | J2, J3, decoupling | Panel VCI from +3V3; IOVCC 1.8 V; touch on +3V3 |
 | LCD IOVCC supply | U1 AP2112K-1.8 | 1.8 V for the panel's IOVCC |
-| Control signals | TP1-TP4 | Test points for fly wires to NANO GPIOs: LCD_RESET_N (TP1), TOUCH_RST_N (TP2), BL_CTRL (TP3), TOUCH_INT_N (TP4) |
-| Backlight driver | U2 TPS61165, L1, D1, R2, R5 | Constant-current boost LED driver for the panel's 7-LED string (about 21 V); R5 (10 ohm) sets 20 mA maximum; PWM on BL_CTRL dims it; R2 pull-down keeps it off while the GPIO floats |
+| Control signals | TP1-TP4 | Test points for fly wires to NANO GPIOs: LCD_RESET_N (TP1), BL_CTRL (TP2), TOUCH_INT_N (TP3), TOUCH_RST_N (TP4) |
+| Backlight driver | U2 TPS61165, L1, D1, R2, R3 | Constant-current boost LED driver for the panel's 7-LED string (about 21 V); R3 (10 ohm) sets 20 mA maximum; PWM on BL_CTRL dims it; R2 pull-down keeps it off while the GPIO floats |
 
 ### I2C addresses
 
@@ -56,9 +56,9 @@ Connect each test point to the NANO's P1 header (2x13, 2.54 mm) with a short wir
 | Test point | Signal | Suggested GPIO | GPIO setup |
 |---|---|---|---|
 | TP1 | LCD_RESET_N | GPIO20 (P1 pin 13) | Open-drain output, active low. R1 pulls it up to the panel's 1.8 V IOVCC, so never drive it high as push-pull |
-| TP2 | TOUCH_RST_N | GPIO21 (P1 pin 15) | Output, active low (R4 pull-up to 3.3 V) |
-| TP3 | BL_CTRL | GPIO22 (P1 pin 16) | Output, PWM (LEDC), active high (R2 pull-down) |
-| TP4 | TOUCH_INT_N | GPIO5 (P1 pin 11) | Input, active low (R3 pull-up), falling-edge interrupt. GPIO5 is an LP GPIO, so a touch can wake the P4 from deep sleep |
+| TP2 | BL_CTRL | GPIO22 (P1 pin 16) | Output, PWM (LEDC), active high (R2 pull-down) |
+| TP3 | TOUCH_INT_N | GPIO5 (P1 pin 11) | Input, active low (R4 pull-up), falling-edge interrupt. GPIO5 is an LP GPIO, so a touch can wake the P4 from deep sleep |
+| TP4 | TOUCH_RST_N | GPIO21 (P1 pin 15) | Output, active low (R5 pull-up to 3.3 V) |
 
 Other free P1 GPIOs: GPIO4, GPIO23, GPIO32 and GPIO33. Avoid these P1 pins:
 - GPIO37/38: UART0 to the NANO's USB-UART bridge
@@ -76,9 +76,9 @@ Other free P1 GPIOs: GPIO4, GPIO23, GPIO32 and GPIO33. Avoid these P1 pins:
 
 - **DSI lane rate:** the ST7701S accepts at most 550 Mbps per lane with 2 lanes. Set `lane_bit_rate_mbps` to 400-500 in ESP-IDF; RGB888 at 60 Hz needs about 330 Mbps per lane
 - **Panel reset:** pulse LCD_RESET_N low (open-drain GPIO on TP1), or send DCS `SWRESET` (0x01) over DSI. After reset, wait 120 ms before sending the init sequence
-- **Touch interrupt:** TOUCH_INT_N (TP4) can trigger a GPIO interrupt on its falling edge
+- **Touch interrupt:** TOUCH_INT_N (TP3) can trigger a GPIO interrupt on its falling edge
 - **Backlight:**
-  - Drive BL_CTRL (TP3) with LEDC PWM at 20-30 kHz (the TPS61165 accepts 6.5-100 kHz)
+  - Drive BL_CTRL (TP2) with LEDC PWM at 20-30 kHz (the TPS61165 accepts 6.5-100 kHz)
   - I_LED = duty x 200 mV / 10 ohm = duty x 20 mA; 100 % duty is full brightness, the panel's typical 20 mA
   - The TPS61165 filters the PWM internally, so the LED current is DC (no flicker or audible noise)
   - Holding BL_CTRL low for more than 2.5 ms shuts the driver down

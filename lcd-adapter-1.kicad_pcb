@@ -163,7 +163,7 @@
 		(at 78.51 77.34 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
-		(property "Reference" "C3"
+		(property "Reference" "C5"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "d83cb34b-083d-4d6f-9b94-298a0baa55a9")
@@ -432,7 +432,7 @@
 		(at 81.6 76.6 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C1"
+		(property "Reference" "C3"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "f384aa1a-0c17-47fa-a8fd-71b5f357b7d2")
@@ -701,7 +701,7 @@
 		(at 64.43 112.410001)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
-		(property "Reference" "R5"
+		(property "Reference" "R3"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "f373bcd8-b255-4d39-8f9a-c4ba4dd15199")
@@ -970,7 +970,7 @@
 		(at 91.5 126)
 		(descr "SMD pad as test Point, diameter 2.0mm")
 		(tags "test point SMD pad")
-		(property "Reference" "TP2"
+		(property "Reference" "TP4"
 			(at 0 -1.998 0)
 			(layer "F.SilkS")
 			(uuid "f8e86060-0f87-4414-8d54-b35ba34eec84")
@@ -1068,7 +1068,7 @@
 		(at 140.0175 77.89)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
-		(property "Reference" "R4"
+		(property "Reference" "R5"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "15340b24-cef2-492a-95a7-17e38407b9b9")
@@ -1337,7 +1337,7 @@
 		(at 95 126)
 		(descr "SMD pad as test Point, diameter 2.0mm")
 		(tags "test point SMD pad")
-		(property "Reference" "TP3"
+		(property "Reference" "TP2"
 			(at 0 -1.998 0)
 			(layer "F.SilkS")
 			(uuid "372a46b6-5701-45a9-9ea1-2742da45ed18")
@@ -1435,7 +1435,7 @@
 		(at 80.19 76.6 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C5"
+		(property "Reference" "C6"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "1d15b826-c246-4187-9c61-9653eec37461")
@@ -1704,7 +1704,7 @@
 		(at 78.800001 88.01 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C4"
+		(property "Reference" "C1"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "25c888fa-b474-4922-8eca-2c320c8d8257")
@@ -2453,7 +2453,7 @@
 		(at 71.59 108.870001 180)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
-		(property "Reference" "C13"
+		(property "Reference" "C10"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(uuid "4ecbb7b7-f413-401d-a218-ecf298fc01c2")
@@ -2722,7 +2722,7 @@
 		(at 78.24 80.39 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C6"
+		(property "Reference" "C7"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "c8c1b9e5-45cd-48ab-b152-8aa4a980c821")
@@ -2991,7 +2991,7 @@
 		(at 142.3675 77.89)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
-		(property "Reference" "R3"
+		(property "Reference" "R4"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "cf13b110-adfc-4524-b414-8d49c187ade9")
@@ -3647,7 +3647,7 @@
 		(at 83.01 76.6 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C2"
+		(property "Reference" "C4"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "30ac60ce-2e21-4fcd-a5b8-5e7cbbb86f5d")
@@ -4014,7 +4014,7 @@
 		(at 143.7875 75.93)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C10"
+		(property "Reference" "C12"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "f0cc830d-ca70-4d7a-ab3a-0a441830e9e6")
@@ -5152,7 +5152,7 @@
 		(at 140.7375 76.2)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
-		(property "Reference" "C8"
+		(property "Reference" "C11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "4a736dbb-cfe1-47e2-9019-12b1ecca21ce")
@@ -5959,7 +5959,7 @@
 		(at 68.67 109.540001 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
-		(property "Reference" "C12"
+		(property "Reference" "C8"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "a58a8e9c-aa4d-49f4-9702-8192d8b544af")
@@ -6228,7 +6228,7 @@
 		(at 98.5 126)
 		(descr "SMD pad as test Point, diameter 2.0mm")
 		(tags "test point SMD pad")
-		(property "Reference" "TP4"
+		(property "Reference" "TP3"
 			(at 0 -1.998 0)
 			(layer "F.SilkS")
 			(uuid "238ff09d-bb93-4ffc-9220-7541c9db8fed")
@@ -6595,7 +6595,7 @@
 		(at 80.21 88.01 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C7"
+		(property "Reference" "C2"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "4c94f9e4-6517-4684-9b75-b58e3b34f8a8")
@@ -8103,7 +8103,7 @@
 		(at 144.6975 77.88)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
-		(property "Reference" "C11"
+		(property "Reference" "C13"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "0440b522-6d4b-40c6-adb0-c994b2d53a59")
