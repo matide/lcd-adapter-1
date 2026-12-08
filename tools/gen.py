@@ -221,7 +221,7 @@ LCSC = {  # (size, value): LCSC / JLCPCB part number (JLCPCB parts library, chec
     ("C0402", "100nF"): "C1525", ("C0402", "1uF"): "C52923", ("C0603", "4.7uF"): "C19666",
     ("C0402", "220nF"): "C16772", ("C0805", "1uF"): "C28323",
     ("R0402", "10k"): "C25744", ("R0402", "4.7k"): "C25900", ("R0603", "11R"): "C25184",
-    ("R0402", "100k"): "C25741",
+    ("R0402", "100k"): "C25741", ("R0603", "10R"): "C22859",
 }
 
 
@@ -257,7 +257,7 @@ def cap_to_gnd(ref, val, xu, yrail, fp=C0402):
 L = "lcd-adapter-1:"  # project-local library (libs/), see tools/make_lib.py
 
 # ======================================================================== BLOCK 1: J1 (NANO DSI)
-block(7, 10, 44, 48, "1  ESP32-P4-NANO DSI CONNECTOR (J1)")
+block(7, 10, 44, 48, "1  FROM ESP32-P4-NANO DSI CONNECTOR")
 J1 = symbol(L + "AFA07-S15ECA-00", "J1", "AFA07-S15ECA-00", 20, 22,
             refpos=(19.5, 12.6, "center"), valpos=(19.5, 13.6, "center"))
 # Pin order is the mirror of the NANO's own J1 numbering (NANO pin n -> adapter pin 16-n):
@@ -308,13 +308,13 @@ W((88, 22), (62, 22), (62, 14), (70, 14))
 pwr("+3V3", 62, 14)
 cap_to_gnd("C4", "4.7uF", 66, 14, C0603)
 cap_to_gnd("C5", "100nF", 70, 14)
-# IOVCC (pin 7) = VDDIO_LCD with C6/C7
+# IOVCC (pin 7) = +1V8 with C6/C7
 W((88, 23), (60, 23), (60, 40), (68, 40))
 W((60, 40), (57, 40))
-label("VDDIO_LCD", 57, 40, (-1, 0))
+pwr("+1V8", 57, 40)
 cap_to_gnd("C6", "1uF", 64, 40)
 cap_to_gnd("C7", "100nF", 68, 40)
-# RESET (pin 9) = LCD_RESET: pull-up R2 to IOVCC, R2/C1 power-on reset (driven open-drain by U3 IO0)
+# RESET (pin 9) = LCD_RESET: pull-up R2 to IOVCC, R2/C1 power-on reset (NANO GPIO via TP3, open-drain)
 stub(J2["9"], "LCD_RESET", (-1, 0), 4)
 W((84, 25), (64, 25))
 symbol("RPX_Resistor:R_0402", "R2", "10k", 62.5, 25, rot=90, extra=passive_extra(R0402, "10k"),
@@ -340,78 +340,40 @@ W((146, 22), (130, 22))
 pwr("+3V3", 130, 22)
 cap_to_gnd("C12", "4.7uF", 132, 22, C0603)
 cap_to_gnd("C11", "100nF", 136, 22)
-# TP_INT (6): pull-up R6, read by U3 IO3
+# TOUCH_INT (6): pull-up R6, NANO GPIO via TP2 (block 3)
 W((148, 26), (138, 26), (138, 36), (126, 36))
 RV("R6", "10k", 130, 33)
 pwr("+3V3", 130, 33)
-label("TP_INT", 126, 36, (-1, 0))
-symbol("RPX_Connector:TestPoint", "TP2", "TP_INT", 134, 36, in_bom=False,
-       fp="RPX_TestPoint:TestPoint_Pad_D1.0mm", refpos=(134.6, 33.4, "left"), valpos=(134.6, 34.4, "left"))
-# TP_RST (7): pull-up R5 + C13 (power-on reset), driven by U3 IO1
+label("TOUCH_INT", 126, 36, (-1, 0))
+# TOUCH_RST (7): pull-up R5 + C13 (power-on reset), NANO GPIO via TP4 (block 3)
 W((148, 27), (141, 27), (141, 42), (124, 42))
-label("TP_RST", 124, 42, (-1, 0))
+label("TOUCH_RST", 124, 42, (-1, 0))
 RV("R5", "10k", 133, 39)
 pwr("+3V3", 133, 39)
 cap_to_gnd("C13", "100nF", 137, 42)
-text("FT5436 I2C address 0x38.\nIOVCC = VDD = 3.3 V.\nTP_INT, TP_RST: via U3\n(I2C, block 3).", 143, 37.5)
+text("FT5436 I2C address 0x38.\nIOVCC = VDD = 3.3 V.\nTOUCH_INT, TOUCH_RST:\nNANO GPIOs via TP2/TP4\n(block 3).", 143, 37.5)
 
-# ======================================================================== BLOCK 3: U3 PCA9557 + U4 MCP4725 (I2C)
-block(7, 54, 60, 97, "3  I2C CONTROL: RESETS, BACKLIGHT ENABLE + DIMMING (U3, U4)")
-# U3 PCA9557 I/O expander, I2C address 0x19 (A2 A1 A0 = 0 0 1)
-U3 = symbol(L + "PCA9557PW", "U3", "PCA9557PW", 20, 68,
-            refpos=(21.5, 62.3, "left"), valpos=(21.5, 75.6, "left"))
-W((20, 63), (20, 58))
-pwr("+3V3", 20, 58)
-W((20, 60), (26, 60))
-cap_to_gnd("C14", "100nF", 26, 60)
-W((20, 74), (20, 75))
-pwr("GND", 20, 75)
-W((16, 65), (13, 65), (13, 59))
-label("I2C_SCL", 13, 59, (0, -1))
-W((16, 66), (11, 66), (11, 59))
-label("I2C_SDA", 11, 59, (0, -1))
-# ~RESET and A0 to +3V3, A1/A2 to GND
-W((16, 67), (9, 67), (9, 61))
-pwr("+3V3", 9, 61)
-W((16, 70), (9, 70), (9, 67))
-W((16, 71), (14, 71), (14, 73))
-W((16, 72), (14, 72))
-pwr("GND", 14, 73)
-# IO0 (open-drain) -> LCD_RESET (pull-up R2 to IOVCC + C1 in block 2)
-stub(U3["6"], "LCD_RESET", (1, 0), 5)
-stub(U3["7"], "TP_RST", (1, 0), 5)
-stub(U3["9"], "BL_EN_N", (1, 0), 5)
-stub(U3["10"], "TP_INT", (1, 0), 5)
-for pn in ("11", "12", "13", "14"):
-    nc(U3[pn])
-# U4 MCP4725A0 12-bit DAC, I2C address 0x60 (A0 = GND): BL_DIM -> U2 FB (block 5)
-U4 = symbol(L + "MCP4725A0T-E_CH", "U4", "MCP4725A0T-E/CH", 48, 80,
-            refpos=(49.5, 76.4, "left"), valpos=(49.5, 84.6, "left"))
-W((48, 77), (48, 75))
-pwr("+3V3", 48, 75)
-W((48, 76), (56, 76))
-cap_to_gnd("C15", "100nF", 56, 76)
-W((48, 83), (48, 84))
-pwr("GND", 48, 84)
-W((44, 79), (40, 79))
-label("I2C_SCL", 40, 79, (-1, 0))
-W((44, 80), (40, 80))
-label("I2C_SDA", 40, 80, (-1, 0))
-W((44, 81), (42, 81), (42, 82))
-pwr("GND", 42, 82)
-W((52, 80), (53, 80), (53, 86))
-label("BL_DIM", 53, 86, (0, 1))
-text("U3 PCA9557, I2C 0x19. All IO are inputs (Hi-Z) after power-up / ~RESET:\n"
-     "  IO0 -> LCD_RESET  open-drain, active low, R2 pull-up to IOVCC (block 2)\n"
-     "  IO1 -> TP_RST     active low, R5 pull-up 3.3 V\n"
-     "  IO2 -> BL_EN_N    high/Hi-Z = backlight OFF (R1), low = ON\n"
-     "  IO3 <- TP_INT     input, FT5436 touch interrupt (polled)\n"
-     "  IO4..IO7 unused: set as outputs (low) in firmware\n"
-     "U4 MCP4725A0, I2C 0x60: BL_DIM 0-3.3 V sets LED current (block 5).\n"
-     "I2C bus (J1): ES8311 0x18, U3 0x19, FT5436 0x38, U4 0x60.", 9, 87.5)
+# ======================================================================== BLOCK 3: test points to NANO GPIOs
+block(7, 54, 60, 97, "3  FROM ESP32-P4-NANO P1 CONNECTOR")
+for tp, net, y in (("TP3", "LCD_RESET", 62), ("TP4", "TOUCH_RST", 66), ("TP1", "BL_CTRL", 70), ("TP2", "TOUCH_INT", 74)):
+    label(net, 14, y, (-1, 0))
+    W((14, y), (30, y))
+    symbol("RPX_Connector:TestPoint", tp, net, 30, y, in_bom=False, fp="RPX_TestPoint:TestPoint_Pad_D2.0mm",
+           refpos=(30.6, y - 2.6, "left"), valpos=(30.6, y - 1.6, "left"))
+text("Fly-wire each test point to the ESP32-P4-NANO P1 header (2x13, 2.54 mm).\n"
+     "Suggested GPIOs (used only on P1). GND comes through J1.\n"
+     "  TP3 LCD_RESET  GPIO20 (P1-13)  OPEN-DRAIN output, active low. R2 pulls up\n"
+     "                 to the 1.8 V IOVCC: never drive it high (push-pull 3.3 V).\n"
+     "  TP4 TOUCH_RST  GPIO21 (P1-15)  output, active low, R5 pull-up 3.3 V\n"
+     "  TP1 BL_CTRL    GPIO22 (P1-16)  output, PWM (LEDC) 20-30 kHz, active high,\n"
+     "                 R4 pull-down keeps the backlight off at boot (block 5)\n"
+     "  TP2 TOUCH_INT  GPIO5  (P1-11)  input, active low (R6 pull-up), falling-edge\n"
+     "                 interrupt; LP GPIO, so touch can wake the P4 from deep sleep\n"
+     "Avoid GPIO37/38 (UART0 to the USB bridge), GPIO24-27 (USB PHYs), GPIO36 (strap).\n"
+     "I2C bus (J1): ES8311 0x18 (on NANO), FT5436 0x38.", 9, 78)
 
 # ======================================================================== BLOCK 4: U1 (IOVCC 1.8 V)
-block(63, 54, 104, 97, "4  LCD IOVCC SUPPLY 1.8 V (U1)")
+block(63, 54, 104, 97, "4  LCD IOVCC SUPPLY 1.8 V")
 U1 = symbol(L + "AP2112K-1.8", "U1", "AP2112K-1.8", 80, 66,
             refpos=(80, 61.8, "center"), valpos=(80, 62.8, "center"))
 W((68, 65), (77, 65))
@@ -423,28 +385,19 @@ pwr("GND", 80, 70)
 nc(U1["4"])
 W((83, 65), (96, 65))
 cap_to_gnd("C3", "1uF", 89, 65)
-label("VDDIO_LCD", 96, 65, (1, 0))
+pwr("+1V8", 96, 65)
 text("VCI = 3.3 V direct from +3V3.\n"
-     "IOVCC (VDDIO_LCD) = 1.8 V from U1\n"
+     "IOVCC = +1V8 from U1\n"
      "(LCD init code expects 1.8 V).", 65, 80)
 
-# ======================================================================== BLOCK 5: Q1 + U2 (backlight)
-block(107, 54, 160, 97, "5  BACKLIGHT DRIVER (Q1 enable, U2 TPS61165 boost, BL_DIM analog dimming)")
+# ======================================================================== BLOCK 5: U2 (backlight)
+block(107, 54, 160, 97, "5  BACKLIGHT DRIVER")
 o = 1  # x offset of block content
-label("BL_EN_N", 112 + o, 72, (-1, 0))
-W((112 + o, 72), (118 + o, 72))
-RV("R1", "10k", 114 + o, 69)
-pwr("+3V3", 114 + o, 69)
-Q1 = symbol("RPX_Transistor_FET:2N7002", "Q1", "2N7002", 120 + o, 72,
-            refpos=(122.3 + o, 71.6, "left"), valpos=(122.3 + o, 72.6, "left"))
-W((121 + o, 74), (121 + o, 75))
-pwr("GND", 121 + o, 75)
-# BL_CTRL node
-W((121 + o, 70), (121 + o, 68), (133 + o, 68))
-RV("R4", "100k", 124 + o, 65)
-pwr("+3V3", 124 + o, 65)
-symbol("RPX_Connector:TestPoint", "TP1", "BL_CTRL", 127 + o, 68, rot=180, in_bom=False,
-       fp="RPX_TestPoint:TestPoint_Pad_D1.0mm", refpos=(126.6 + o, 69.6, "left"), valpos=(126.6 + o, 70.6, "left"))
+# BL_CTRL (NANO GPIO via TP1) -> CTRL, R4 pull-down = off while the GPIO is Hi-Z
+label("BL_CTRL", 118 + o, 68, (-1, 0))
+W((118 + o, 68), (133 + o, 68))
+RV("R4", "100k", 124 + o, 68)
+pwr("GND", 124 + o, 71)
 # U2 boost converter
 U2 = symbol(L + "TPS61165DBVR", "U2", "TPS61165DBVR", 136 + o, 69,
             refpos=(136 + o, 65.3, "center"), valpos=(136 + o, 76.6, "center"))
@@ -465,25 +418,18 @@ symbol("RPX_Diode:PMEG40T30ER", "D1", "PMEG40T30ERX", 144.5 + o, 67, rot=180, re
 W((146 + o, 67), (153 + o, 67))
 label("LEDA", 153 + o, 67, (1, 0))
 cap_to_gnd("C10", "1uF", 149 + o, 67, C0805)
-# FB: R7 from LEDK (current sense R3), R8 from BL_DIM (DAC U4) -> analog dimming (TI SLVS790 fig. 16)
-W((139 + o, 68), (140 + o, 68), (140 + o, 73), (141 + o, 73))
-symbol("RPX_Resistor:R_0402", "R7", "10k", 142.5 + o, 73, rot=90, extra=passive_extra(R0402, "10k"),
-       refpos=(142.5 + o, 70.5, "center"), valpos=(142.5 + o, 71.5, "center"))
-W((144 + o, 73), (153 + o, 73))
+# FB: straight to LEDK / current sense R3 (TI SLVS790 typical application)
+W((139 + o, 68), (140 + o, 68), (140 + o, 73), (153 + o, 73))
 label("LEDK", 153 + o, 73, (1, 0))
-RV("R3", "11R", 146 + o, 73, fp=R0603)
+RV("R3", "10R", 146 + o, 73, fp=R0603)
 pwr("GND", 146 + o, 76)
-RV("R8", "100k", 140 + o, 73)
-W((140 + o, 76), (140 + o, 78))
-label("BL_DIM", 140 + o, 78, (0, 1))
-text("Q1 inverts BL_EN_N (U3 IO2): high/Hi-Z -> Q1 on -> CTRL low -> backlight OFF.\n"
-     "                            low       -> Q1 off -> CTRL high (R4) -> ON.\n"
-     "Dimming: V_FB = 200 mV = mix of V_R3 (R7 10k) and BL_DIM (R8 100k):\n"
-     "  I_LED = (0.22 V - 0.1 x V_BL_DIM) / R3 (11 R)\n"
-     "  BL_DIM 0 V -> 20 mA (full, LCD IF typ), 1.1 V -> 10 mA, >= 2.2 V -> 0 mA\n"
-     "  (DAC power-up code 0 = 20 mA max; LCD spec IF 15-20 mA, 7 LEDs, VF 21 V)\n"
+text("BL_CTRL (TP1, NANO GPIO): low / Hi-Z = OFF (R4 pull-down), high = ON.\n"
+     "PWM dimming (ESP32-P4 LEDC), 6.5-100 kHz, 20-30 kHz recommended:\n"
+     "  V_FB = duty x 200 mV,  I_LED = V_FB / R3 (10 R) = duty x 20 mA\n"
+     "  (LCD spec IF 15-20 mA, 7 LEDs, VF 21 V)\n"
+     "CTRL low > 2.5 ms -> U2 shuts down. Don't hold CTRL low > 160 us in the\n"
+     "  first 1 ms after enable, or U2 enters EasyScale mode (not used).\n"
      "TPS61165 OVP ~38 V protects against an open LCD FPC.\n"
-     "TP1: optional 5-100 kHz PWM injection into CTRL.\n"
      "Input ~170 mA from +3V3 at full brightness.", 109, 82)
 
 

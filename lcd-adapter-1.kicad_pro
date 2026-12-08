@@ -494,9 +494,14 @@
   "net_settings": {
     "classes": [
       {
+        "bus_width": 12,
         "clearance": 0.2,
         "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
@@ -504,12 +509,18 @@
         "track_width": 0.2,
         "tuning_profile": "",
         "via_diameter": 0.6,
-        "via_drill": 0.3
+        "via_drill": 0.3,
+        "wire_width": 6
       },
       {
+        "bus_width": 12,
         "clearance": 0.2,
         "diff_pair_gap": 0.203,
+        "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.226,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "DSI",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
@@ -517,7 +528,8 @@
         "track_width": 0.226,
         "tuning_profile": "",
         "via_diameter": 0.6,
-        "via_drill": 0.3
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -673,7 +685,7 @@
         "uuid": "6995ef17-0d03-56b3-8784-14c6f6aa757e"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#FLG1-2,R1-5,J1-3,L1,D1,#PWR1-40,C1-13,TP1-4,U1-2",
     "variants": []
   },
   "sheets": [

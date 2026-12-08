@@ -5,7 +5,7 @@ KiCad 10 adapter: KD035WVFID121A-C043A LCD (ST7701S, 2-lane MIPI-DSI, FT5436 tou
 ## Rules
 
 - **Before editing any KiCad file:** check for `~*.lck` lock files and a running `kicad.exe`. If KiCad is open, ask the user to close it first.
-- **Schematic:** edit `tools/gen.py`, never `lcd-adapter-1.kicad_sch` by hand. After any GUI save of the schematic, check the junction count (currently 33) and the netlist; GUI saves have dropped junctions before.
+- **Schematic:** since 2026-12-08 the user maintains `lcd-adapter-1.kicad_sch` by hand in KiCad (manually cleaned layout). Don't regenerate it with `tools/gen.py`, which no longer matches that layout; make changes in the `.kicad_sch` directly, with KiCad closed. After any GUI save, check the junction count (currently 26) and the netlist. Until 2026-12-08 the net classes in `.kicad_pro` had no `wire_width`/`bus_width`, so the GUI drew junctions at zero size (hollow squares), didn't connect them, and dropped them on save. Any script that writes net classes must keep `wire_width` 6 and `bus_width` 12.
 - **Board:** `lcd-adapter-1.kicad_pcb` is the source of truth for placement and routing. **Never re-run `tools/gen_pcb.py`**: it overwrites manual placement and routing. Edit the board in place with the pcbnew Python API, only with KiCad closed, and back the file up first.
 - **Libraries:**
   - Use Rupidex `RPX_*` symbols and footprints only.
@@ -23,11 +23,11 @@ KiCad 10 adapter: KD035WVFID121A-C043A LCD (ST7701S, 2-lane MIPI-DSI, FT5436 tou
 
 ## Commands
 
-Run from the project folder. The KiCad tools are in `C:\Program Files\KiCad\10.0\bin\`.
+Run from the project folder. The KiCad tools are in `C:\Program Files\KiCad\10.0\bin\`. Set `$env:RUPIDEX_LIBS='C:\Rupidex\KiCad\kicad-libs'` first: the KiCad GUI defines it, but kicad-cli doesn't, and without it ERC/DRC report library warnings (the 7 lib_footprint_issues below).
 
 ```powershell
 python tools/make_lib.py .                                   # project-local library
-python tools/gen.py .                                        # schematic
+python tools/gen.py .                                        # schematic (original generator; don't run, see Rules)
 kicad-cli sch upgrade --force lcd-adapter-1.kicad_sch        # re-save in KiCad 10 format
 kicad-cli jobset run --file lcd-adapter-1.kicad_jobset lcd-adapter-1.kicad_pro   # PDF + BOM
 kicad-cli pcb drc --severity-all --schematic-parity -o drc.json --format json lcd-adapter-1.kicad_pcb
