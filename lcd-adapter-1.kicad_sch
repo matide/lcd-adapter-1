@@ -7175,7 +7175,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D2.0mm"
+		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D1.5mm"
 			(at 171.45 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -10669,7 +10669,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D2.0mm"
+		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D1.5mm"
 			(at 292.1 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -13099,7 +13099,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D2.0mm"
+		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D1.5mm"
 			(at 220.98 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14832,7 +14832,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D2.0mm"
+		(property "Footprint" "RPX_TestPoint:TestPoint_Pad_D1.5mm"
 			(at 292.1 91.44 0)
 			(hide yes)
 			(show_name no)
