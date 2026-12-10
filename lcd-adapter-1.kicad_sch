@@ -541,7 +541,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "RPX_Capacitor:C_0805"
+		(symbol "RPX_Capacitor:C_1206"
 			(pin_numbers
 				(hide yes)
 			)
@@ -551,12 +551,8 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "C1"
 				(at 3.81 1.2701 0)
-				(show_name no)
-				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -566,8 +562,6 @@
 			)
 			(property "Value" ""
 				(at 3.81 -1.2699 0)
-				(show_name no)
-				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -575,77 +569,62 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 				(at 0.9652 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Datasheet" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(property "Description" "Capacitor EIA 0805"
+			(property "Description" "Capacitor EIA 1206"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Mount Type" "SMD"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Layer" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Rating" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(property "Package" "EIA 0805"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
+			(property "Package" "EIA 1206"
+				(at 4.826 -2.286 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -654,93 +633,77 @@
 			)
 			(property "Tolerance" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Manufacturer" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "ManufacturerPartNumber" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Supplier 1" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Supplier Part Number 1" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "Component Category" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "ki_keywords" "C cap capacitor 0402"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "C_*"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(symbol "C_0805_0_1"
+			(symbol "C_1206_0_1"
 				(polyline
 					(pts
 						(xy -2.032 0.762) (xy 2.032 0.762)
@@ -766,7 +729,7 @@
 					)
 				)
 			)
-			(symbol "C_0805_1_1"
+			(symbol "C_1206_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 2.794)
@@ -8117,7 +8080,7 @@
 		)
 	)
 	(symbol
-		(lib_id "RPX_Capacitor:C_0805")
+		(lib_id "RPX_Capacitor:C_1206")
 		(at 302.26 191.77 0)
 		(unit 1)
 		(body_style 1)
@@ -8138,7 +8101,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "2.2uF"
 			(at 304.8 193.294 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8149,7 +8112,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 302.26 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8171,7 +8134,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor EIA 0805"
+		(property "Description" "Capacitor EIA 1206"
 			(at 302.26 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8215,7 +8178,7 @@
 				)
 			)
 		)
-		(property "Package" "EIA 0805"
+		(property "Package" "EIA 1206"
 			(at 302.26 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8270,7 +8233,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Number 1" "C28323"
+		(property "Supplier Part Number 1" "C50254"
 			(at 302.26 191.77 0)
 			(hide yes)
 			(show_name no)

@@ -3,7 +3,7 @@
 "C4,C6,C7,C12,C13","100nF","Capacitor_SMD:C_0402_1005Metric","5","","","","LCSC","C1525","16V X7R","10%","Capacitor EIA 0402"
 "C5,C8,C11","4.7uF","Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","3","","","","LCSC","C19666","10V X5R","10%","Capacitor EIA 0603"
 "C9","220nF","Capacitor_SMD:C_0402_1005Metric","1","","","","LCSC","C16772","16V X7R","10%","Capacitor EIA 0402"
-"C10","1uF","Capacitor_SMD:C_0805_2012Metric","1","","","","LCSC","C28323","50V X7R","10%","Capacitor EIA 0805"
+"C10","2.2uF","Capacitor_SMD:C_1206_3216Metric","1","","","","LCSC","C50254","50V X7R","10%","Capacitor EIA 1206"
 "D1","PMEG40T30ERX","Diode_SMD:Nexperia_CFP3_SOD-123W","1","","Nexperia USA Inc.","PMEG40T30ERX","LCSC","C552920","40V 3A","","40V, 3A low Vf Trench MEGA Schottky barrier rectifier"
 "J1","AFA07-S15ECA-00","lcd-adapter-1:JUSHUO_AFA07-S15ECA-00_1x15-1MP_P1.0mm_Horizontal","1","","JUSHUO","AFA07-S15ECA-00","LCSC","C262742","see datasheet","","FFC/FPC connector, 15 pos, 1.0 mm pitch, right angle, SMT, ZIF slide lock, top contact, H2.5, tin"
 "J2","AFC07-S20ECA-00","lcd-adapter-1:JUSHUO_AFC07-S20ECA-00_1x20-1MP_P0.5mm_Horizontal","1","","JUSHUO","AFC07-S20ECA-00","LCSC","C262641","0.5A 50V","","FFC/FPC connector, 20 pos, 0.5 mm pitch, right angle, SMT, ZIF slide lock, top contact, H2.0, tin"

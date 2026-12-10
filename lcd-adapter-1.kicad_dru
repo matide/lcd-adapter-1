@@ -39,8 +39,12 @@
 	(constraint via_count (max 2)))
 
 # Keep other tracks and vias ~3x track width away; pads (connector pins) excluded.
+# Exception: J2's GND pins 10/13/16/19 sit between DSI pins at 0.5 mm pitch, and
+# the DSI tracks start at the pad centres. GND tracks and vias that touch J2's
+# courtyard (the pin ties under the connector) get the netclass clearance
+# (0.2 mm) instead. Everywhere else, including at J1, the full 0.6 mm applies.
 (rule "DSI to other tracks and vias"
-	(condition "A.NetClass == 'DSI' && B.NetClass != 'DSI' && (B.Type == 'Track' || B.Type == 'Via')")
+	(condition "A.NetClass == 'DSI' && B.NetClass != 'DSI' && (B.Type == 'Track' || B.Type == 'Via') && !(B.NetName == 'GND' && B.intersectsCourtyard('J2'))")
 	(constraint clearance (min 0.6mm)))
 
 # Copper fill held back ~2x the pair gap.
