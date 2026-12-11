@@ -6854,7 +6854,7 @@
 				)
 			)
 		)
-		(property "ManufacturerPartNumber" "NRS5020T100MMGJ "
+		(property "ManufacturerPartNumber" "NRS5020T100MMGJ"
 			(at 281.94 175.26 0)
 			(hide yes)
 			(show_name no)

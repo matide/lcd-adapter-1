@@ -52,6 +52,13 @@
 	(condition "A.NetClass == 'DSI' && B.Type == 'Zone'")
 	(constraint clearance (min 0.4mm)))
 
+# GND pours on F.Cu/B.Cu: keep them 0.6 mm from DSI copper, like other nets' tracks and vias,
+# so the pairs stay close to plain microstrip. Inner planes keep 0.4 mm (via antipads).
+(rule "DSI to outer-layer pour"
+	(layer outer)
+	(condition "A.NetClass == 'DSI' && B.Type == 'Zone'")
+	(constraint clearance (min 0.6mm)))
+
 # Boost switch node (U2 SW, L1 pin 2, D1 anode): ~22 V swing at 1.2 MHz with
 # ns edges. Keep all its copper (pads and tracks) 3 mm from DSI.
 (rule "DSI to boost switch node"
