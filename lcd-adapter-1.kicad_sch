@@ -6,9 +6,9 @@
 	(paper "A3")
 	(title_block
 		(title "LCD Adapter KD035WVFID121A / ESP32-P4-NANO")
-		(date "2026-12-05")
-		(rev "A")
-		(company "Rupidex")
+		(date "2026-12-11")
+		(rev "A1")
+		(company "Rupidex AB")
 	)
 	(lib_symbols
 		(symbol "RPX_Capacitor:C_0402"

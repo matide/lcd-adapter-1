@@ -30,6 +30,7 @@ python tools/make_lib.py .                                   # project-local lib
 python tools/gen.py .                                        # schematic (original generator; don't run, see Rules)
 kicad-cli sch upgrade --force lcd-adapter-1.kicad_sch        # re-save in KiCad 10 format
 kicad-cli jobset run --file lcd-adapter-1.kicad_jobset lcd-adapter-1.kicad_pro   # PDF + BOM
+python tools/make_fab.py .                                   # JLCPCB package (Gerber zip, CPL, JLCPCB BOM; runs the jobset)
 kicad-cli pcb drc --severity-all --schematic-parity -o drc.json --format json lcd-adapter-1.kicad_pcb
 ```
 

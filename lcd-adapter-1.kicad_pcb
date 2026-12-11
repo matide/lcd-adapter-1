@@ -7,6 +7,12 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "LCD Adapter KD035WVFID121A / ESP32-P4-NANO")
+		(date "2026-12-11")
+		(rev "A1")
+		(company "Rupidex AB")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(4 "In1.Cu" signal)
@@ -2896,7 +2902,7 @@
 		(descr "Nexperia CFP3 (SOD-123W), https://assets.nexperia.com/documents/outline-drawing/SOD123W.pdf")
 		(tags "CFP3 SOD-123W")
 		(property "Reference" "D1"
-			(at 2.38 1.8 90)
+			(at 2.15 1.85 0)
 			(layer "F.SilkS")
 			(uuid "496bb7d2-912d-4934-82e3-bc51c6c9abab")
 			(effects
@@ -4089,7 +4095,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U2"
-			(at -2.88 -0.75 90)
+			(at -2.88 -0.9 90)
 			(layer "F.SilkS")
 			(uuid "e67326de-eede-40b8-ac49-60f987c36d1c")
 			(effects
